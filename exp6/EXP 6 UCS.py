@@ -1,0 +1,37 @@
+
+import heapq
+
+graph = {
+    'V1': [('V2', 9), ('V3', 4)],
+    'V2': [('V1', 9), ('V3', 2), ('V4', 7), ('V5', 3)],
+    'V3': [('V1', 4), ('V2', 2), ('V4', 1), ('V5', 6)],
+    'V4': [('V2', 7), ('V3', 1), ('V5', 4), ('V6', 8)],
+    'V5': [('V2', 3), ('V3', 6), ('V4', 4), ('V6', 2)],
+    'V6': [('V4', 8), ('V5', 2)]
+}
+
+def ucs(start, goal):
+    queue = [(0, start, [start])]
+    visited = []
+
+    while queue:
+        cost, node, path = heapq.heappop(queue)
+
+        if node in visited:
+            continue
+
+        visited.append(node)
+
+        if node == goal:
+            print("Path:", " -> ".join(path))
+            print("Total Cost:", cost)
+            return
+
+        for neighbour, weight in graph[node]:
+            if neighbour not in visited:
+                heapq.heappush(
+                    queue,
+                    (cost + weight, neighbour, path + [neighbour])
+                )
+
+ucs('V1', 'V6')
